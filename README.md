@@ -15,13 +15,11 @@ These utilities are targeted for Windows environment APIs (`windows.h`, `tlhelp3
 
 [![Open Web Workbench](https://img.shields.io/badge/🚀_Open_Web_Workbench-blue?style=for-the-badge)](https://mohamedgh.github.io/RAM_Tools/)
 
-## Cartographie BPMN générée
-
-Une cartographie navigable des fonctions C++ est disponible dans [`.bpmn-navigator/ram-tools-code-structure.bpmn`](.bpmn-navigator/ram-tools-code-structure.bpmn). Elle a été construite après analyse AST Clang des fichiers `bytes-tools.cpp` et `ram-tools.cpp` : **13 définitions de fonctions/méthodes**, **5 décisions**, **8 boucles** et **28 appels détectés**. Le document comprend un index et un processus par fonction. Les appels vers les API Windows/STL et les symboles dépendant des en-têtes absents restent des appels non résolus ; il s'agit d'une cartographie statique, pas d'une exécution du programme.
-
 ## Cartographie BPMN détaillée
 
-Le document [`.bpmn-navigator/ram-tools-code-structure.bpmn`](.bpmn-navigator/ram-tools-code-structure.bpmn) contient un index de navigation non exécutable et un processus par fonction. Les diagrammes représentent désormais les décisions, boucles, sorties anticipées et retours, en particulier dans `Open_process`, `getRegion`, `Search_ram` et les deux routines de gestion des registres de débogage.
+Le document [`.bpmn-navigator/ram-tools-code-structure.bpmn`](.bpmn-navigator/ram-tools-code-structure.bpmn) présente un index de navigation non exécutable et un processus détaillé par fonction (13 fonctions/méthodes). Les processus représentent les étapes métier, les décisions, les sorties anticipées et les retours de boucle. Les appels vers les API Windows et la bibliothèque standard sont décrits comme tâches de service ; les appels non résolus ne sont pas présentés comme des liens internes garantis.
+
+Le modèle publié contient **14 processus**, **14 passerelles exclusives** et **120 flux de séquence**. Les flux de retour matérialisent les itérations, notamment l’énumération des processus, le parcours des régions mémoire, le traitement des threads et les boucles imbriquées de recherche de motif.
 
 ### Points techniques repérés par l’analyse statique
 
@@ -31,4 +29,4 @@ Le document [`.bpmn-navigator/ram-tools-code-structure.bpmn`](.bpmn-navigator/ra
 - `Search_ram` ignore le résultat de `ReadProcessMemory`, ne valide pas `len` et scanne une taille fixe sans tenir compte du nombre d’octets réellement lus.
 - Les retours de `SetThreadContext` et `ResumeThread` ne sont pas vérifiés.
 
-Ces points sont des constats statiques à examiner ; aucun comportement n’a été exécuté sur un processus Windows.
+Ces éléments sont des constats statiques à examiner, pas des corrections appliquées au code C++. Aucune opération mémoire Windows n'a été exécutée.
